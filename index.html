@@ -62,8 +62,6 @@ section.cat{padding-top:4rem;scroll-margin-top:3rem}
 .cierre .ancho{padding-block:4rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:center}
 .cierre h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
 .cierre p{color:#d8ccdf;margin-top:.6rem;max-width:46ch}
-.cierre .boton{background:#fff;color:var(--tinta)}
-.cierre .boton:hover{background:var(--velo)}
 .cierre :focus-visible{outline-color:#fff}
 
 @media(max-width:960px){.rejilla{grid-template-columns:repeat(3,1fr)}}
@@ -80,7 +78,6 @@ section.cat{padding-top:4rem;scroll-margin-top:3rem}
 <body>
 <div class="ancho cabeza">
   <a class="marca" href="#inicio">Invita</a>
-  <a class="enlace" data-wa="Hola, quiero saber más sobre las invitaciones digitales">Escríbenos</a>
 </div>
 
 <main id="inicio">
@@ -100,8 +97,7 @@ section.cat{padding-top:4rem;scroll-margin-top:3rem}
 </main>
 
 <footer class="cierre"><div class="ancho">
-  <div><h2>¿Ya tienes una favorita?</h2><p>Cuéntanos cuál te gustó y la fecha de tu evento.</p></div>
-  <a class="boton" data-wa="Hola, vi el catálogo y quiero mi invitación">Escribir por WhatsApp</a>
+  <div><h2>¿Ya tienes una favorita?</h2><p>Toca «Compartir link» en la que más te gustó y envíanosla.</p></div>
 </div></footer>
 
 <script>
@@ -185,7 +181,6 @@ const CATALOGO = [
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const externo = a => { a.target = "_blank"; a.rel = "noopener"; return a; };
 const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
-document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); externo(a); });
 
 const menu = document.getElementById("menu"), lista = document.getElementById("lista");
 for (const c of CATALOGO) {
@@ -217,6 +212,6 @@ function marcar() {
 }
 addEventListener("scroll", marcar, { passive: true }); marcar();
 </script>
-<!-- catalogo-version: 2026-12-30-6 -->
+<!-- catalogo-version: 2026-12-30-7 -->
 </body>
 </html>
