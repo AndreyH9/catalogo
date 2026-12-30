@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invita | Catálogo de invitaciones digitales</title>
+<meta name="description" content="Invitaciones digitales para bodas, quince años, baby shower, cumpleaños y grados. Abre cada muestra y elige la tuya.">
+<meta property="og:title" content="Invita | Catálogo de invitaciones digitales">
+<meta property="og:description" content="Abre cada muestra y elige la tuya.">
+<meta name="theme-color" content="#fbf9fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23833259'/%3E%3Cpath d='M7 11h18v11H7zM7 11l9 7 9-7' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#fbf9fc;--tinta:#2c1f35;--suave:#6b5d74;--linea:#e6deea;--acento:#833259;--acento-osc:#672444;--velo:#f1eaf4}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--tinta);font:400 1rem/1.6 Figtree,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.ancho{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,.marca{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+
+.cabeza{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem}
+.marca{font-size:1.65rem;text-decoration:none}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.5rem;border-radius:99px;background:var(--acento);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.boton:hover{background:var(--acento-osc)}
+.enlace{font-weight:600;color:var(--acento);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+
+.portada{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding-block:2.5rem 4.5rem}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem)}
+.portada p{margin:1.25rem 0 2rem;font-size:1.13rem;color:var(--suave);max-width:44ch}
+.abanico{position:relative;height:460px}
+.abanico img{position:absolute;left:50%;top:50%;width:215px;aspect-ratio:39/70;object-fit:cover;border-radius:22px;border:5px solid #fff;box-shadow:0 18px 40px -14px #2c1f3566}
+.abanico img:nth-child(1){transform:translate(-112%,-46%) rotate(-9deg)}
+.abanico img:nth-child(2){transform:translate(12%,-46%) rotate(9deg)}
+.abanico img:nth-child(3){transform:translate(-50%,-52%)}
+
+.menu{position:sticky;top:0;z-index:5;background:var(--fondo);border-block:1px solid var(--linea)}
+.menu ul{display:flex;gap:.5rem;list-style:none;padding:.65rem 0;overflow-x:auto;scrollbar-width:none}
+.menu ul::-webkit-scrollbar{display:none}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:99px;text-decoration:none;font-weight:500;white-space:nowrap}
+.menu a:hover{background:var(--velo)}
+.menu a[aria-current]{background:var(--tinta);color:#fff}
+
+section.cat{padding-top:4rem;scroll-margin-top:3rem}
+.cat h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.cat header p{color:var(--suave);margin:.5rem 0 1.9rem;max-width:58ch}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4rem 1.5rem;list-style:none;padding:0}
+.foto{display:block;border-radius:18px;overflow:hidden;background:var(--velo);box-shadow:0 8px 24px -14px #2c1f3580;transition:transform .3s,box-shadow .3s}
+.foto img{width:100%;height:auto;aspect-ratio:39/62;object-fit:cover;object-position:top}
+.foto:hover{transform:translateY(-5px);box-shadow:0 20px 34px -16px #2c1f3580}
+.ficha h3{font:600 1.1rem/1.3 Figtree,sans-serif;margin-top:1rem}
+.ficha p{color:var(--suave);font-size:.95rem;line-height:1.45;margin-top:.2rem}
+.acciones{display:flex;flex-wrap:wrap;column-gap:1.1rem;margin-top:.2rem}
+.acciones .pedir{color:var(--tinta);font-weight:500}
+
+.cierre{margin-top:5.5rem;background:var(--tinta);color:#fff}
+.cierre .ancho{padding-block:4rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:center}
+.cierre h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}
+.cierre p{color:#d8ccdf;margin-top:.6rem;max-width:46ch}
+.cierre .boton{background:#fff;color:var(--tinta)}
+.cierre .boton:hover{background:var(--velo)}
+.cierre :focus-visible{outline-color:#fff}
+
+@media(max-width:960px){.rejilla{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+ .portada{grid-template-columns:1fr;gap:2rem;padding-block:1.25rem 3rem}
+ .abanico{height:330px}.abanico img{width:155px;border-radius:17px}
+ .rejilla{grid-template-columns:repeat(2,1fr);gap:1.9rem 1rem}
+ .foto{border-radius:14px}
+ section.cat{padding-top:3rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ancho cabeza">
+  <a class="marca" href="#inicio">Invita</a>
+  <a class="enlace" data-wa="Hola, quiero saber más sobre las invitaciones digitales">Escríbenos</a>
+</div>
+
+<main id="inicio">
+  <div class="ancho portada">
+    <div>
+      <h1>Invitaciones digitales para el día que tanto esperas</h1>
+      <p>Abre las muestras, escucha su música y encuentra la que se parece a tu celebración. La personalizamos con tus datos.</p>
+      <a class="boton" href="#catalogo">Ver el catálogo</a>
+    </div>
+    <div class="abanico" aria-hidden="true">
+      <img src="img/bosque-encantado-6ahvz.webp" alt=""><img src="img/editorial.webp" alt=""><img src="img/bella-durmiente-w98rh.webp" alt="">
+    </div>
+  </div>
+  <nav class="menu" aria-label="Categorías" id="catalogo"><div class="ancho"><ul id="menu"></ul></div></nav>
+  <div class="ancho" id="lista"></div>
+  <noscript><p class="ancho">Activa JavaScript para ver el catálogo.</p></noscript>
+</main>
+
+<footer class="cierre"><div class="ancho">
+  <div><h2>¿Ya tienes una favorita?</h2><p>Cuéntanos cuál te gustó y la fecha de tu evento.</p></div>
+  <a class="boton" data-wa="Hola, vi el catálogo y quiero mi invitación">Escribir por WhatsApp</a>
+</div></footer>
+
+<script>
+/* ============================================================
+   LO QUE PUEDES EDITAR
+   Para agregar una invitación, copia una línea y cambia:
+   [ nombre, descripción corta, enlace, imagen dentro de /img ]
+   ============================================================ */
+const WHATSAPP = "573118259656";
+const SITIO = "https://tuinvitacion.simpplee.com/";
+
+const CATALOGO = [
+  { categoria: "Bodas", id: "bodas", texto: "Clásicas, de jardín, rústicas o en blanco y negro.", invitaciones: [
+    ["Boda Moderna", "Papel marfil, calas blancas y verde salvia", "editorial", "editorial.webp"],
+    ["Boda Eterna", "Arco de rosas, anillos y tonos rosa", "boda-eterna2", "boda-eterna2.webp"],
+    ["Boda Oliva", "Verde oliva, lino y sobre con lacre", "boda-oliva2", "boda-oliva2.webp"],
+    ["Boda Garden", "Follaje, flores blancas y dorado", "boda-y-garden", "boda-y-garden.webp"],
+    ["Boda Terracota", "Terracota, beige y flores de otoño", "boda-terracota", "boda-terracota.webp"],
+    ["Boda Monocromática", "Blanco, negro y gris", "boda-monocromatica", "boda-monocromatica.webp"],
+    ["Boda Azul", "Azul oscuro y flores claras", "israel-mildonia-jvfkc", "israel-mildonia-jvfkc.webp"],
+    ["Blanco y Oro", "Marfil, negro y letras doradas", "juan-3", "juan-3.webp"],
+    ["Boda Rosalila", "Rosa, lila y crema", "boda-rosalila-2-0", "boda-rosalila-2-0.webp"],
+    ["Boda Café", "Café, beige y hojas secas", "idelfonso-jelen-gf866", "idelfonso-jelen-gf866.webp"],
+  ]},
+  { categoria: "Quince años", id: "quince", texto: "Cuentos de hadas, noches de gala y jardines de flores.", invitaciones: [
+    ["Bella Durmiente", "Castillo, rosas y rosa pastel", "bella-durmiente-w98rh", "bella-durmiente-w98rh.webp"],
+    ["Rapunzel", "Torre, farolillos y lila", "rapunzel-day94", "rapunzel-day94.webp"],
+    ["Bella y la Bestia", "Rosas rojas y amarillo dorado", "bella", "bella.webp"],
+    ["Blancanieves", "Bosque, manzanas y amarillo", "blanca-nieves", "blanca-nieves.webp"],
+    ["Reina del Hielo", "Palacio de cristal y auroras", "reina-del-hielo-unavj", "reina-del-hielo-unavj.webp"],
+    ["Bosque Encantado", "Claro del bosque, flores y luz de luna", "bosque-encantado-6ahvz", "bosque-encantado-6ahvz.webp"],
+    ["Princesa del Bosque", "Verde bosque, hojas y luz de día", "princesas-bosque-encantado", "princesas-bosque-encantado.webp"],
+    ["Mariposas", "Mariposas, flores, lila y rosa", "mariposas-7v8b7", "mariposas-7v8b7.webp"],
+    ["Cielo Celeste", "Nubes, corona de plata y azul pastel", "cielo-celeste-69k5r", "cielo-celeste-69k5r.webp"],
+    ["Noche Estrellada", "Luna, estrellas y azul profundo", "noche-estrellada-bnbfk", "noche-estrellada-bnbfk.webp"],
+    ["Media Noche", "Azul noche, negro y dorado", "media-noche", "media-noche.webp"],
+    ["Noche Carmesí", "Telón rojo, candelabros y corona", "noche-carmesi-4dwnw", "noche-carmesi-4dwnw.webp"],
+    ["Rojo Imperial", "Rosas rojas, blanco y carmesí", "quince-rojo-imperial", "quince-rojo-imperial.webp"],
+    ["Rosa Amarilla", "Salón dorado y rosas amarillas", "rosa-amarilla", "rosa-amarilla.webp"],
+    ["Dorado", "Negro, oro y destellos", "dorado-nafux", "dorado-nafux.webp"],
+    ["Rosa Real", "Corona, rosa empolvado y brillo", "rosa-real-e3m4b", "rosa-real-e3m4b.webp"],
+    ["Rosé Dorado", "Rosa viejo, champaña y crema", "rose-dorado", "rose-dorado.webp"],
+  ]},
+  { categoria: "Baby shower y revelación", id: "baby-shower", texto: "Para esperar juntos al nuevo integrante.", invitaciones: [
+    ["Globo Rosa", "Osita en globo, estrellas, rosa y lila", "emilia-xg477", "emilia-xg477.webp"],
+  ]},
+  { categoria: "Cumpleaños", id: "cumpleanos", texto: "Para celebrar con toda la energía.", invitaciones: [
+    ["Concierto Pop", "Escenario, neón y estrellas", "luna-qge82", "luna-qge82.webp"],
+  ]},
+  { categoria: "Grados", id: "grados", texto: "Para compartir un logro que costó años.", invitaciones: [
+    ["Grado Dorado y Negro", "Birrete, diploma y oro", "grado-dorado-vwrzb", "grado-dorado-vwrzb.webp"],
+  ]},
+];
+
+/* ---------- De aquí para abajo no hace falta tocar nada ---------- */
+const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+const externo = a => { a.target = "_blank"; a.rel = "noopener"; return a; };
+const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); externo(a); });
+
+const menu = document.getElementById("menu"), lista = document.getElementById("lista");
+for (const c of CATALOGO) {
+  const li = el("li"), m = el("a", "", c.categoria); m.href = "#" + c.id; li.append(m); menu.append(li);
+  const s = el("section", "cat"); s.id = c.id;
+  const h = el("header"); h.append(el("h2", "", c.categoria), el("p", "", c.texto));
+  const ul = el("ul", "rejilla");
+  for (const [nombre, desc, enlace, imagen] of c.invitaciones) {
+    const url = enlace.startsWith("http") ? enlace : SITIO + enlace;
+    const f = el("li", "ficha"), foto = externo(el("a", "foto")), img = el("img");
+    foto.href = url; foto.tabIndex = -1; foto.setAttribute("aria-hidden", "true");
+    img.src = "img/" + imagen; img.alt = ""; img.loading = "lazy"; img.width = 480; img.height = 862; foto.append(img);
+    const ver = externo(el("a", "enlace", "Ver invitación")); ver.href = url; ver.setAttribute("aria-label", "Ver invitación " + nombre);
+    const pedir = externo(el("a", "enlace pedir", "La quiero")); pedir.href = wa(`Hola, me gustó la invitación "${nombre}" (${url}) y quiero la mía`); pedir.setAttribute("aria-label", "Pedir por WhatsApp " + nombre);
+    const ac = el("div", "acciones"); ac.append(ver, pedir);
+    f.append(foto, el("h3", "", nombre), el("p", "", desc), ac); ul.append(f);
+  }
+  s.append(h, ul); lista.append(s);
+}
+/* Marca en el menú la categoría que se está viendo */
+const enlaces = [...menu.querySelectorAll("a")], secciones = [...document.querySelectorAll("section.cat")];
+let actual = null;
+function marcar() {
+  const fin = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const i = fin ? secciones.length - 1 : secciones.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .4);
+  if (i === actual) return; actual = i;
+  enlaces.forEach((a, n) => n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  if (i >= 0) { const u = menu, a = enlaces[i]; u.scrollTo({ left: a.offsetLeft - u.offsetLeft - 16 }); }
+}
+addEventListener("scroll", marcar, { passive: true }); marcar();
+</script>
+</body>
+</html>
